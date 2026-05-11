@@ -8,34 +8,72 @@
 pip install -r requirements.txt
 ```
 
+## 服务端地址
+
+客户端默认请求本机服务端：
+
+```text
+http://localhost:8123/api
+```
+
+如果服务端部署在其他地址，可以设置环境变量：
+
+```bash
+export PACHAT_BASE_URL=http://your-server:8123/api
+```
+
+Windows PowerShell：
+
+```powershell
+$env:PACHAT_BASE_URL="http://your-server:8123/api"
+```
+
+## 启动
+
+```bash
+python main.py
+```
+
+进入交互式命令行后会看到：
+
+```text
+pachat>
+```
+
+首次使用先注册账号，再登录。
+
 ## 命令用法
+
+### 注册
+
+```text
+register 用户名 密码
+```
 
 ### 登录
 
-```bash
-python main.py do-login --username 用户名 --password 密码
+```text
+login 用户名 密码
 ```
 
-### 获取模型列表
+### 聊天
 
-```bash
-python main.py models
+当前服务端支持 DeepSeek，对应模型参数为 `ds`。
+
+```text
+chatmode ds
 ```
 
-### 聊天（单条消息）
-
-```bash
-python main.py send "你好"
-```
-
-### 聊天（进入聊天模式）
-
-```bash
-python main.py chat-mode
-```
+进入聊天模式后直接输入消息，输入 `exit` 或 `quit` 退出当前聊天。
 
 ### 查看聊天历史
 
-```bash
-python main.py history
+```text
+history
+```
+
+### 退出客户端
+
+```text
+exit
 ```
