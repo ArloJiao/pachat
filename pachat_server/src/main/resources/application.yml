@@ -1,0 +1,86 @@
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: suma
+  ai:
+    chat:
+      memory:
+        repository:
+          jdbc:
+            # 自动初始化数据库表结构
+            initialize-schema: always
+    # qwen
+#    dashscope:
+#      api-key: ${DASHSCOPE_API_KEY:}
+#      chat:
+#        options:
+#          model: qwen-plus
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:}
+      chat:
+        options:
+          model: ${DEEPSEEK_CHAT_MODEL:deepseek-chat}
+          temperature: ${DEEPSEEK_CHAT_TEMPERATURE:0.8}
+        # 可自行部署覆盖
+        base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+#    openai:
+#      api-key: ${OPENAI_API_KEY:}
+#      chat:
+#        options:
+#          model: ${OPENAI_CHAT_MODEL:gpt-4}
+#          temperature: ${OPENAI_CHAT_TEMPERATURE:0.7}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/pachat}
+    username: ${SPRING_DATASOURCE_USERNAME:pachat}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      maxActive: 200
+      # 配置连接池获取链接等待超时时间
+      maxWait: 60000
+      # 配置多久才进行一次检测，监测需要关闭的空闲链接 ms
+      time-between-eviction-runs-millis: 60000
+      # 配置一个链接在池中最小生存时间 ms
+      min-evictable-idle-time-millis: 300000
+# springdoc-openapi
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: org.passionate.suma.controller
+# knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+mybatis-plus:
+  mapper-locations:
+  global-config:
+    # 关闭自带banner
+    banner: false
+    db-config:
+      id-type: ASSIGN_ID
+      # 默认下划线命名
+      table-underline: true
+  configuration:
+    # 日志
+    call-setters-on-nulls: true
+
+sa-token:
+  token-prefix: Bearer
+  token-name: Authorization
+  is-read-cookie: false
